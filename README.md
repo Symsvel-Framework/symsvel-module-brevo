@@ -21,9 +21,9 @@ Depuis un projet SymSvel **créé avec `symsvel create-project --dev`**, via la 
 symsvel require symsvel-framework/module-brevo
 ```
 
-Le canal `dev` est déjà enregistré dans le projet : la CLI choisit automatiquement `dev-dev` et le dépôt GitHub du module. Ne pas passer `--dev` à `symsvel require`. Cette installation de développement n'exige pas que Brevo soit publié sur Satis. Les dépendances Mails et Settings doivent toutefois être installées dans leurs versions de développement compatibles.
+Le canal `dev` est déjà enregistré dans le projet : la CLI choisit automatiquement `dev-dev` et le dépôt GitHub du module. Ne pas passer `--dev` à `symsvel require`. Cette installation de développement n'exige pas que Brevo soit publié sur Satis. Les dépendances Mails et Settings doivent satisfaire les contraintes Composer compatibles ; les branches dev doivent exposer un alias 1.0.x-dev.
 
-**Canal stable :** une installation via Satis exige une release fonctionnelle de Brevo **et** des releases compatibles de Mails et Settings. Leurs tags `0.1.0` actuels sont des squelettes initiaux qui ne fournissent pas encore les contrats nécessaires. Il serait incorrect de publier Brevo `1.0.0` avec ses exigences `dev-dev` tant que cette chaîne n'est pas stabilisée.
+**Canal stable :** la publication cible Brevo 1.0.0 avec Mails et Settings ^1.0.2. Installer via la CLI après publication de la release et du catalogue Satis.
 
 Configurer ensuite dans le BO :
 
@@ -37,7 +37,7 @@ Le module ne possède **aucune table, migration, écran dédié ou endpoint de d
 
 ## État
 
-Implémentation du transport sur `dev`, avec CI automatisée verte et tests de requêtes HTTP simulées. Crash-tests locaux d'installation Composer/Flex/Satis et envoi avec clé Brevo réelle encore nécessaires. La PR draft vers `main` ne doit pas être mergée et aucune release `1.0.0` ne doit être créée avant validation de la chaîne Mails/Settings/Recette.
+Implémentation du transport sur `dev`, CT local avec clé réelle confirmé par le mainteneur le 29/11/2026. Préparation de la release 1.0.0 : contraintes stables, CI de validation, fusion de la PR existante puis publication Satis et CT stable. Les scénarios de retour Mailpit et désinstallation restent à confirmer séparément.
 
 ## Intégration continue GitHub-hosted (22/11/2026)
 
