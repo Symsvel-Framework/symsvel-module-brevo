@@ -34,7 +34,19 @@
     },
     "extra": {
         "symsvel-module": {
-            "manifest": "module.json"
+            "manifest": "module.json",
+            "catalogue": {
+                "schema": 1,
+                "name": {
+                    "en": "Brevo",
+                    "fr": "Brevo"
+                },
+                "description": {
+                    "en": "Email delivery through the Brevo API.",
+                    "fr": "Envoi des e-mails via l’API Brevo."
+                },
+                "requiresAny": []
+            }
         },
         "branch-alias": {
             "dev-main": "1.0.x-dev",
