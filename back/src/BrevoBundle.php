@@ -24,6 +24,9 @@ final class BrevoBundle extends AbstractBundle
         $container->extension('framework', [
             'mailer' => ['transports' => ['brevo' => 'symsvel-brevo://default']],
         ]);
+        if (interface_exists(\SymSvel\Module\Mails\Mail\AppIndividualTransportProviderInterface::class)) {
+            $container->extension('framework', ['translator' => ['paths' => [dirname(__DIR__).'/translations']]]);
+        }
     }
 
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
@@ -33,6 +36,13 @@ final class BrevoBundle extends AbstractBundle
 
         $builder->register(BrevoTransportProvider::class, BrevoTransportProvider::class)
             ->addTag('symsvel.mails.transport_provider');
+
+        // Older stable Mails keeps the global provider without trying to
+        // autoload a class implementing an interface that does not exist yet.
+        if (interface_exists(\SymSvel\Module\Mails\Mail\AppIndividualTransportProviderInterface::class)) {
+            $builder->register(\SymSvel\Module\Brevo\Mail\BrevoIndividualTransportProvider::class)
+                ->addTag('symsvel.mails.individual_transport_provider');
+        }
 
         $builder->register(BrevoSettingsTransportFactory::class, BrevoSettingsTransportFactory::class)
             ->setAutowired(true)
