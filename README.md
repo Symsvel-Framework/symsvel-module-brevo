@@ -52,3 +52,10 @@ Ce dépôt est distribué sous [licence MIT](LICENSE). Le code peut être utilis
 **Contribuer :** créer un fork, puis proposer une pull request vers `dev` lorsque cette branche existe, sinon vers la branche par défaut. Expliquer la modification et fournir les tests et la documentation concernés. Les mainteneurs conservent la maîtrise des revues, des validations (CI et crash-tests), de l'intégration et des releases officielles. Une PR ne garantit pas son acceptation.
 
 **Versions officielles :** seules les versions diffusées par l'organisation [Symsvel-Framework](https://github.com/Symsvel-Framework) sont officielles. Les forks sont libres sous MIT, mais ne doivent pas être présentés comme officiellement approuvés par les mainteneurs. Cette distinction n'ajoute aucune restriction aux droits accordés par la licence MIT sur le code.
+
+
+## Transport individuel / Individual transport (dev)
+
+FR : avec Mails compatible et les deux options App activées, Brevo apparaît automatiquement dans le profil, en dev et prod. Saisir sa propre clé API, vérifier l'expéditeur, tester puis activer. La clé globale du BO n'est jamais utilisée pour cet envoi. Les anciennes versions Mails conservent uniquement le transport plateforme. Voir la documentation développeur pour la qualification.
+
+EN: with compatible Mails and both App switches enabled, Brevo appears automatically in the profile in dev and prod. Enter your own API key, verify the sender, test and activate. The global BO key is never used for this delivery. Older Mails versions retain platform transport only. See developer documentation for qualification.

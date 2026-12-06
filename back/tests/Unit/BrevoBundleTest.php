@@ -30,6 +30,13 @@ final class BrevoBundleTest extends TestCase
         self::assertTrue($builder->getDefinition(BrevoSettingsTransportFactory::class)
             ->hasTag('mailer.transport_factory'));
         self::assertTrue($builder->getDefinition(BrevoSettingsTransportFactory::class)->isAutowired());
+        $individual = \SymSvel\Module\Brevo\Mail\BrevoIndividualTransportProvider::class;
+        $supported = interface_exists(\SymSvel\Module\Mails\Mail\AppIndividualTransportProviderInterface::class);
+        self::assertSame($supported, $builder->hasDefinition($individual));
+        if ($supported) {
+            self::assertTrue($builder->getDefinition($individual)->hasTag('symsvel.mails.individual_transport_provider'));
+            self::assertFalse($builder->getDefinition($individual)->isAutowired());
+        }
     }
 
     public function testSettingsSecretAndOptionalMailChoice(): void
